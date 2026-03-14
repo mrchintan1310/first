@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 360px;
+    }
+    h1 { text-align: center; margin-bottom: 1.5rem; font-size: 1.5rem; color: #333; }
+    label { display: block; margin-bottom: .25rem; font-size: .875rem; color: #555; }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: .6rem .75rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      transition: border-color .2s;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #4a90e2;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: .75rem;
+      background: #4a90e2;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    button[type="submit"]:hover { background: #357abd; }
+    #message {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: .9rem;
+    }
+    #message.success { color: green; }
+    #message.error   { color: red; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sign In</h1>
+    <form id="loginForm" novalidate>
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Enter username" autocomplete="username" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" required />
+
+      <button type="submit" id="loginBtn">Login</button>
+    </form>
+    <p id="message" role="alert" aria-live="polite"></p>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var username = document.getElementById('username').value.trim();
+      var password = document.getElementById('password').value;
+      var message  = document.getElementById('message');
+
+      message.textContent = '';
+      message.className   = '';
+
+      if (!username || !password) {
+        message.textContent = 'Please enter both username and password.';
+        message.className   = 'error';
+        return;
+      }
+
+      // Replace this block with a real server-side authentication API call.
+      // Requirements for production:
+      //   - Serve the page and API exclusively over HTTPS.
+      //   - Include a CSRF token in the request headers or body (e.g. X-CSRF-Token).
+      //   - Never validate credentials on the client side.
+      fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username, password: password })
+      })
+        .then(function (res) {
+          if (res.ok) {
+            message.textContent = 'Login successful! Welcome, ' + username + '.';
+            message.className   = 'success';
+          } else {
+            message.textContent = 'Invalid username or password.';
+            message.className   = 'error';
+          }
+        })
+        .catch(function () {
+          message.textContent = 'Unable to reach the server. Please try again later.';
+          message.className   = 'error';
+        });
+    });
+  </script>
+</body>
+</html>
